@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The nonzero projection condition excludes matrix factors with minimal projections. Normalization of the trace excludes the zero algebra.",
+      "clause": "diffuse-finite-factor",
+      "conclusion": "These domain conditions specify the diffuse finite factors of the source question independently of the chosen faithful representation.",
+      "definitions": "The bicommutant condition gives a von Neumann algebra, scalar center gives a factor, and proper nonzero subprojections express diffuseness.",
+      "dependencies": "The bicommutant characterization and the projection ordering in a von Neumann algebra justify the explicit operator predicates.",
+      "hypotheses": "Every nonzero self-adjoint idempotent has a proper nonzero subprojection. The subsequent faithful normal tracial state gives finiteness.",
+      "nonvacuity": "A type II one factor has a concrete unital representation and carries a faithful normal tracial state with a nonzero unit.",
+      "quantifiers": "The target ranges over concrete representations on complete complex Hilbert spaces and over their unital star subalgebras.",
+      "scope_and_credit": "Section 3.1 defines the finite setting and page 59 restricts this question to type II one factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conditions include directed sets of arbitrary cardinality and require a supremum in the algebra before imposing the corresponding real supremum equation.",
+      "clause": "faithful-normal-tracial-state",
+      "conclusion": "The explicit trace conditions give the faithful normal tracial state used to form the weighted functional in the source.",
+      "definitions": "Normalization, cyclicity, positivity and faithfulness specify the trace state. Preservation of directed positive suprema specifies normality.",
+      "dependencies": "The positive operator order is the order given by positivity of a difference. Normal positive functionals preserve the indicated directed suprema.",
+      "hypotheses": "The functional sends the unit to one and positive elements to nonnegative reals, and a positive element with zero trace vanishes.",
+      "nonvacuity": "A faithful normal tracial state on a type II one factor satisfies each displayed functional and order condition.",
+      "quantifiers": "The complex linear trace ranges over the algebra. The trace conditions range over its elements and all nonempty upward-directed positive sets with least upper bounds.",
+      "scope_and_credit": "Section 3.1 specifies a faithful normal tracial state for finite von Neumann algebras, including the factors of this question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The density can be a positive scalar multiple of the unit or an arbitrarily rescaled positive invertible element.",
+      "clause": "positive-invertible-density",
+      "conclusion": "The quantified densities are precisely the positive invertible elements used throughout the paper's finite von Neumann setting.",
+      "definitions": "Positivity is represented by a star-square factorization. The two product identities give invertibility inside the operator algebra.",
+      "dependencies": "Positive functional calculus supplies the square root within the algebra, and the usual algebra identity gives uniqueness of the inverse.",
+      "hypotheses": "The density must be positive and invertible. Trace normalization applies to the trace functional on the unit.",
+      "nonvacuity": "The unit is a positive invertible density with itself as its two-sided inverse.",
+      "quantifiers": "Every density in the algebra is allowed when it is positive and has an internal two-sided inverse. The inverse witness is uniquely determined.",
+      "scope_and_credit": "The density convention is given in Section 3.1 on page 8 and is the convention used in the Section 5.12 quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero numerator is allowed, including when the real part of a nonzero test operator vanishes.",
+      "clause": "weighted-trace",
+      "conclusion": "The real-valued Lean function on the two quotient arguments agrees with the real trace values in the paper.",
+      "definitions": "The paper evaluates the trace of the product of the density and the input, in that order. Lean takes the real part of exactly that expression.",
+      "dependencies": "Move one positive density square root through the trace to see that the weighted trace of each positive argument is real and nonnegative.",
+      "hypotheses": "The arguments used in the quotient are positive. Cyclicity expresses their weighted traces as traces of positive conjugates.",
+      "nonvacuity": "At the unit the weighted trace is strictly positive by density invertibility and faithfulness.",
+      "quantifiers": "For each fixed trace and density, the weighted functional can be evaluated on every element of the operator algebra.",
+      "scope_and_credit": "Section 3.1 defines the weighted functional, and Section 5.12 uses it for the Alhasan–Fawwaz constant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The square-root characterization applies to singular operators as well as invertible ones.",
+      "clause": "operator-modulus",
+      "conclusion": "The positive witness yields exactly the operator modulus in the denominator of the source quotient.",
+      "definitions": "The operator modulus is the unique positive element whose square equals the adjoint times the operator in that order.",
+      "dependencies": "The von Neumann algebra is closed under positive functional calculus. Uniqueness of positive square roots identifies the witness.",
+      "hypotheses": "The square-root witness is positive and its square is the product of the adjoint of the test operator with the test operator.",
+      "nonvacuity": "Positive functional calculus provides a modulus for every test operator. For a nonzero test its modulus is nonzero.",
+      "quantifiers": "For each admissible operator the target uses a positive square-root witness in the same algebra.",
+      "scope_and_credit": "Section 3.1 supplies the modulus convention and Section 5.12 places that modulus in the denominator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real part may vanish and a test may be singular. The nonzero condition gives a nonzero modulus and hence a positive denominator.",
+      "clause": "admissible-quotient",
+      "conclusion": "Lean membership uses the same numerator and denominator, under exactly the admissibility conditions in the supremum definition.",
+      "definitions": "The test operator is the sum of its positive real part and the imaginary unit times a self-adjoint element.",
+      "dependencies": "The positive modulus and faithfulness of the trace give strict positivity after conjugating by the invertible density square root.",
+      "hypotheses": "The first element is positive semidefinite, the second is self-adjoint, and their complex combination is nonzero.",
+      "nonvacuity": "Taking the real part to be the unit and the imaginary part zero gives a quotient equal to one.",
+      "quantifiers": "The real set contains every quotient attained by a pair of algebra elements satisfying the source conditions.",
+      "scope_and_credit": "The Section 5.12 definition uses the original self-adjoint imaginary part. The positive imaginary part variant is asked separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a scalar density the condition number is one and the formula gives one. Positive density scaling cancels in the norm product.",
+      "clause": "factor-bound-formula",
+      "conclusion": "The Lean real expression equals the paper's hyperbolic cosine of logarithmic noncentrality after substituting the factor formula.",
+      "definitions": "In a factor the central condition number equals the product of the density and inverse operator norms. The formula uses the positive real square root.",
+      "dependencies": "Page 2 gives the bound formula, and Definition 4.4 and Proposition 4.5(d) identify the central condition number in a factor.",
+      "hypotheses": "Density positivity and invertibility give finite reciprocal spectral endpoints. Their ratio is at least one.",
+      "nonvacuity": "The density and inverse norms are positive and have product at least one, so the candidate is defined with a positive divisor.",
+      "quantifiers": "Every fixed factor and positive invertible density determine their own central condition number and proposed upper bound.",
+      "scope_and_credit": "Abed, Nikolaeva and Novikov establish the factor specialization and prove the general upper bound in Proposition 5.44(a).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The supremum need not be attained. Scalar densities already give equality using the unit test and the general bound.",
+      "clause": "exact-least-upper-bound",
+      "conclusion": "The final assertion demands that the candidate bound be sharp as a supremum and includes both necessary inequalities.",
+      "definitions": "The least upper bound is an upper bound below every upper bound of the real quotient set.",
+      "dependencies": "The paper gives the quotient and candidate formula, and the Lean real least-upper-bound predicate expresses exact equality of the supremum.",
+      "hypotheses": "The quotient set is nonempty by the unit test and is bounded above by the paper's general estimate.",
+      "nonvacuity": "The set includes one, and for noncentral densities the source establishes the general upper bound while asking the sharpness question.",
+      "quantifiers": "The least-upper-bound assertion holds universally under the outer algebra, trace and density binders.",
+      "scope_and_credit": "Page 59 asks this equality separately. The fixed-dimensional density-independent bound concerns a different question in the same item.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fa94e3af9c283fe29fc7f2aa09d6f0dee9569eaafda4cc890b74f9dbcdf1b9fa",
+  "repository": "lean4human/L4H-20261211-045429-7E31-SharpAlhasanFawwazConstantInDiffuseFiniteFactors",
+  "reviewer_operation": "site-review-e9xxEyHi-O6v5fvdQs_7DjiPph-_WTujkE-2kWFiEEk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript implements the separately posed equality question on page 59, item (5), in full. The anchors verify the concrete diffuse finite factor, faithful normal tracial state, positive invertible density, weighted trace, operator modulus, admissible quotient, prescribed numerical bound and exact least upper bound. Pages 2, 8, 13 and 32 give the supporting definitions and general bound. The paper’s fixed-dimension boundedness question and the positive imaginary part variant have their own quantified statements.",
+  "source_digest": "09d3b75c1af8b45bfa26cef78531680f6f75b9f9af3a09ecf2839d050072d564",
+  "target_id": "proposition"
+}
