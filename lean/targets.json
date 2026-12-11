@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045429-7E31-SharpAlhasanFawwazConstantInDiffuseFiniteFactors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M$ be a type $\\mathrm{II}_1$ factor with faithful normal tracial state $\\tau$. For a positive invertible density $\\rho\\in M$, set $\\varphi_\\rho(X)=\\tau(\\rho X)$ and $|X|=(X^*X)^{1/2}$. Define\n$$\na_M(\\rho)=\\sup\\left\\{\\frac{\\varphi_\\rho(A)}{\\varphi_\\rho(|A+iB|)}\n\\,\\middle|\\, A,B\\in M,\\ A\\ge 0,\\ B=B^*,\\ A+iB\\ne 0\\right\\}.\n$$\nIn a factor the central condition number is $\\kappa_Z(\\rho)=\\|\\rho\\|\\,\\|\\rho^{-1}\\|$, using the operator norm. Does the equality\n$$\na_M(\\rho)=G_Z(\\rho)=\\frac{1+\\kappa_Z(\\rho)}{2\\sqrt{\\kappa_Z(\\rho)}}\n$$\nhold for every such factor and every such density?",
+          "title": "Sharp Alhasan–Fawwaz constant in diffuse finite factors",
+          "value": "The question asks whether the general upper bound is sharp for every positive invertible density on every diffuse finite factor."
+        },
+        "zh": {
+          "statement": "设 $M$ 是具有忠实正规迹态 $\\tau$ 的 $\\mathrm{II}_1$ 型因子。对正可逆密度 $\\rho\\in M$，令 $\\varphi_\\rho(X)=\\tau(\\rho X)$，并记 $|X|=(X^*X)^{1/2}$。定义\n$$\na_M(\\rho)=\\sup\\left\\{\\frac{\\varphi_\\rho(A)}{\\varphi_\\rho(|A+iB|)}\n\\,\\middle|\\, A,B\\in M,\\ A\\ge 0,\\ B=B^*,\\ A+iB\\ne 0\\right\\}.\n$$\n在因子中，中心条件数为 $\\kappa_Z(\\rho)=\\|\\rho\\|\\,\\|\\rho^{-1}\\|$，其中范数是算子范数。对每个这样的因子及每个这样的密度，等式\n$$\na_M(\\rho)=G_Z(\\rho)=\\frac{1+\\kappa_Z(\\rho)}{2\\sqrt{\\kappa_Z(\\rho)}}\n$$\n是否都成立？",
+          "title": "弥散有限因子中的 Alhasan–Fawwaz 锐常数",
+          "value": "本题询问一般上界对每个弥散有限因子上的每个正可逆密度是否都是锐的。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sami Abdullah Abed",
+          "Irina Nikolaeva",
+          "Andrej Novikov"
+        ],
+        "locator": "Page fifty-nine, Section Eleven, subsection Two, item Five, question about equality in diffuse finite factors.",
+        "path": "README.md",
+        "prior_credit": "H. Alhasan and K. Fawwaz established the original tracial characterization in their 2021 article. Abed, Nikolaeva and Novikov defined the quantitative constant, proved the upper bound and posed the equality question. 原迹刻画归功于 H. Alhasan 与 K. Fawwaz。定量常数的定义、上界和等号问题归于 Abed、Nikolaeva 与 Novikov。",
+        "revision": "1768197c33df30713456f4cd4616f8ee6f8f34b9",
+        "sha256": "09d3b75c1af8b45bfa26cef78531680f6f75b9f9af3a09ecf2839d050072d564"
+      },
+      "state": "preparing",
+      "target_digest": "d5c66480836fdeafc7780e630c5206e0374d64de44deb76d459742a7450e60c6"
+    }
+  }
 }
