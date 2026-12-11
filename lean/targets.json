@@ -24,6 +24,30 @@
           "value": "本题询问一般上界对每个弥散有限因子上的每个正可逆密度是否都是锐的。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive scalar densities, arbitrary positive density scaling and singular nonzero test operators are included. The zero test operator is excluded by the source definition. The greatest possible value may be approached without a maximizing test operator.",
+        "correspondence": {
+          "conclusion": "For every eligible factor, trace and density, the specified real number is the least upper bound of the real quotient set. This requires both a universal upper bound and sharpness, with approximation of the supremum allowed.",
+          "correspondence": "The algebra is specified by its bicommutant, scalar center and absence of minimal nonzero projections. The trace preserves directed positive suprema. Positive factorizations, a two-sided inverse and the positive-square-root equation express the density and test conditions. The real trace parts agree with the real numerator and denominator.",
+          "definitions": "The eligible concrete algebra is a diffuse finite factor. The density-weighted functional uses the trace of the density times the input. The operator modulus is the unique positive square root of the adjoint times the operator. In a factor the central condition number is the product of the operator norms of the density and its inverse.",
+          "hypotheses": "The trace is a faithful normal tracial state and the density is positive and invertible. The real part of the test operator is positive semidefinite, the imaginary part is self-adjoint, and the test operator is nonzero.",
+          "reviewer": "site-review-e9xxEyHi-O6v5fvdQs_7DjiPph-_WTujkE-2kWFiEEk",
+          "scope": "The frozen target is the separately posed diffuse finite factor question in item (5). The same item independently asks for fixed-matrix-dimension boundedness, calls for a general determination of the constant and repeats the questions for a positive semidefinite imaginary part.",
+          "source_statement": "Page 59, Section 11.2, item (5), asks whether the Alhasan–Fawwaz constant equals the proposed upper bound in type II one factors. The frozen statement expands that exact question using the definitions on pages 2, 8, 13 and 32."
+        },
+        "dependencies": "The correspondence uses the bicommutant characterization, positive functional calculus, the directed-supremum characterization of normality, traciality and the central condition number in factors. The Lean target imports Mathlib. The paper supplies the general upper bound and the Trureturing matrix result concerns the adjacent boundedness question.",
+        "domains": "The outer binders range over complete complex Hilbert space representations, eligible operator subalgebras, faithful normal tracial states and internal positive invertible densities. The test variables lie in that same algebra and the least upper bound is real.",
+        "evidence": {
+          "audit_sha256": "cc79ea6959dfc805580dd3e7c327124f8d3f9fc01ce5775e23c945d124f3b1f3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fa94e3af9c283fe29fc7f2aa09d6f0dee9569eaafda4cc890b74f9dbcdf1b9fa"
+        },
+        "nonvacuity": "The trace is normalized on the unit. The unit with zero imaginary part is an admissible test with quotient one. For any other admissible test, its modulus is nonzero and the weighted trace of that modulus is strictly positive by conjugation with the invertible density square root and faithfulness.",
+        "preparer": "site-publication-1768197c33df30713456f4cd4616f8ee6f8f34b9",
+        "reviewer": "site-review-e9xxEyHi-O6v5fvdQs_7DjiPph-_WTujkE-2kWFiEEk",
+        "source_sha256": "09d3b75c1af8b45bfa26cef78531680f6f75b9f9af3a09ecf2839d050072d564",
+        "target_digest": "d5c66480836fdeafc7780e630c5206e0374d64de44deb76d459742a7450e60c6"
+      },
       "source": {
         "authors": [
           "Sami Abdullah Abed",
@@ -36,7 +60,7 @@
         "revision": "1768197c33df30713456f4cd4616f8ee6f8f34b9",
         "sha256": "09d3b75c1af8b45bfa26cef78531680f6f75b9f9af3a09ecf2839d050072d564"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d5c66480836fdeafc7780e630c5206e0374d64de44deb76d459742a7450e60c6"
     }
   }

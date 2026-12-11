@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M$ be a type $\\mathrm{II}_1$ factor",
+      "id": "diffuse-finite-factor",
+      "lean_fragment": "  ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H],\n    let Op := H →L[ℂ] H\n    ∀ M : StarSubalgebra ℂ Op,\n      let commutesWithM : Op → Prop :=\n        fun x => ∀ y : Op, y ∈ M → x * y = y * x\n      let isPositive : M → Prop := fun x => ∃ y : M, star y * y = x\n      let leOperator : M → M → Prop := fun x y => isPositive (y - x)\n      let isProjection : M → Prop := fun p => star p = p ∧ p * p = p\n      let isLubOperator : Set M → M → Prop := fun S s =>\n        (∀ x ∈ S, leOperator x s) ∧\n          ∀ t : M, (∀ x ∈ S, leOperator x t) → leOperator s t\n      (∀ x : Op, x ∈ M ↔ ∀ y : Op, commutesWithM y → x * y = y * x) →\n      (∀ z : M, commutesWithM (z : Op) → ∃ c : ℂ, (z : Op) = c • (1 : Op)) →\n      (∀ p : M, isProjection p → p ≠ 0 →\n        ∃ q : M, isProjection q ∧ q ≠ 0 ∧ q ≠ p ∧ q * p = q) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with faithful normal tracial state $\\tau$.",
+      "id": "faithful-normal-tracial-state",
+      "lean_fragment": "      ∀ τ : M →ₗ[ℂ] ℂ,\n        τ 1 = 1 →\n        (∀ x y : M, τ (x * y) = τ (y * x)) →\n        (∀ x : M, isPositive x → (τ x).im = 0 ∧ 0 ≤ (τ x).re) →\n        (∀ x : M, isPositive x → τ x = 0 → x = 0) →\n        (∀ (S : Set M) (s : M), S.Nonempty →\n          (∀ x ∈ S, isPositive x) →\n          (∀ x ∈ S, ∀ y ∈ S, ∃ z ∈ S, leOperator x z ∧ leOperator y z) →\n          isLubOperator S s → IsLUB ((fun x : M => (τ x).re) '' S) (τ s).re) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive invertible density $\\rho\\in M$",
+      "id": "positive-invertible-density",
+      "lean_fragment": "        ∀ ρ inverse : M,\n          isPositive ρ → ρ * inverse = 1 → inverse * ρ = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\varphi_\\rho(X)=\\tau(\\rho X)$",
+      "id": "weighted-trace",
+      "lean_fragment": "          let phi : M → ℝ := fun x => (τ (ρ * x)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$|X|=(X^*X)^{1/2}$",
+      "id": "operator-modulus",
+      "lean_fragment": "                ∃ P : M, isPositive P ∧ P * P = star X * X ∧ r = phi A / phi P }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na_M(\\rho)=\\sup\\left\\{\\frac{\\varphi_\\rho(A)}{\\varphi_\\rho(|A+iB|)}\n\\,\\middle|\\, A,B\\in M,\\ A\\ge 0,\\ B=B^*,\\ A+iB\\ne 0\\right\\}.\n$$",
+      "id": "admissible-quotient",
+      "lean_fragment": "          let values : Set ℝ :=\n            { r | ∃ A B : M,\n              let X : M := A + Complex.I • B\n              isPositive A ∧ star B = B ∧ X ≠ 0 ∧\n                ∃ P : M, isPositive P ∧ P * P = star X * X ∧ r = phi A / phi P }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a factor the central condition number is $\\kappa_Z(\\rho)=\\|\\rho\\|\\,\\|\\rho^{-1}\\|$, using the operator norm. Does the equality\n$$\na_M(\\rho)=G_Z(\\rho)=\\frac{1+\\kappa_Z(\\rho)}{2\\sqrt{\\kappa_Z(\\rho)}}\n$$",
+      "id": "factor-bound-formula",
+      "lean_fragment": "          let kappa : ℝ := ‖(ρ : Op)‖ * ‖(inverse : Op)‖\n          let G : ℝ := (1 + kappa) / (2 * Real.sqrt kappa)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a factor the central condition number is $\\kappa_Z(\\rho)=\\|\\rho\\|\\,\\|\\rho^{-1}\\|$, using the operator norm. Does the equality\n$$\na_M(\\rho)=G_Z(\\rho)=\\frac{1+\\kappa_Z(\\rho)}{2\\sqrt{\\kappa_Z(\\rho)}}\n$$\nhold for every such factor and every such density?",
+      "id": "exact-least-upper-bound",
+      "lean_fragment": "          IsLUB values G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1768197c33df30713456f4cd4616f8ee6f8f34b9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks whether the central-condition-number bound is the least upper bound of the accretive-operator quotients for every positive invertible density on every diffuse finite factor. It includes scalar densities and arbitrary positive scales.",
+      "credit": "H. Alhasan and K. Fawwaz established the qualitative tracial characterization. Sami Abdullah Abed, Irina Nikolaeva and Andrej Novikov defined the quantitative quotient supremum, proved its general upper bound and posed the diffuse finite factor equality question.",
+      "motivation": "The Alhasan–Fawwaz quotient measures how a density-weighted positive functional departs from tracial behavior. The preprint bounds the quotient by a function of noncentrality and asks whether this bound is sharp on every diffuse finite factor.",
+      "statement": "Let $M$ be a type $\\mathrm{II}_1$ factor with faithful normal tracial state $\\tau$. For a positive invertible density $\\rho\\in M$, set $\\varphi_\\rho(X)=\\tau(\\rho X)$ and $|X|=(X^*X)^{1/2}$. Define\n$$\na_M(\\rho)=\\sup\\left\\{\\frac{\\varphi_\\rho(A)}{\\varphi_\\rho(|A+iB|)}\n\\,\\middle|\\, A,B\\in M,\\ A\\ge 0,\\ B=B^*,\\ A+iB\\ne 0\\right\\}.\n$$\nIn a factor the central condition number is $\\kappa_Z(\\rho)=\\|\\rho\\|\\,\\|\\rho^{-1}\\|$, using the operator norm. Does the equality\n$$\na_M(\\rho)=G_Z(\\rho)=\\frac{1+\\kappa_Z(\\rho)}{2\\sqrt{\\kappa_Z(\\rho)}}\n$$\nhold for every such factor and every such density?",
+      "title": "Sharp Alhasan–Fawwaz constant in diffuse finite factors"
+    },
+    "zh": {
+      "contribution": "冻结命题询问，对每个弥散有限因子和每个正可逆密度，由中心条件数算出的上界是否恰为增生算子商集的最小上界。范围涵盖标量密度及任意正尺度。",
+      "credit": "H. Alhasan 与 K. Fawwaz 建立了迹泛函的定性刻画。Sami Abdullah Abed、Irina Nikolaeva 与 Andrej Novikov 定义了定量商的上确界，证明了一般上界并提出弥散有限因子中的取等问题。",
+      "motivation": "Alhasan–Fawwaz 商刻画密度加权的正泛函偏离迹泛函的程度。预印本给出了由非中心性控制的上界，并询问该上界在每个弥散有限因子中是否都是锐的。",
+      "statement": "设 $M$ 是具有忠实正规迹态 $\\tau$ 的 $\\mathrm{II}_1$ 型因子。对正可逆密度 $\\rho\\in M$，令 $\\varphi_\\rho(X)=\\tau(\\rho X)$，并记 $|X|=(X^*X)^{1/2}$。定义\n$$\na_M(\\rho)=\\sup\\left\\{\\frac{\\varphi_\\rho(A)}{\\varphi_\\rho(|A+iB|)}\n\\,\\middle|\\, A,B\\in M,\\ A\\ge 0,\\ B=B^*,\\ A+iB\\ne 0\\right\\}.\n$$\n在因子中，中心条件数为 $\\kappa_Z(\\rho)=\\|\\rho\\|\\,\\|\\rho^{-1}\\|$，其中范数是算子范数。对每个这样的因子及每个这样的密度，等式\n$$\na_M(\\rho)=G_Z(\\rho)=\\frac{1+\\kappa_Z(\\rho)}{2\\sqrt{\\kappa_Z(\\rho)}}\n$$\n是否都成立？",
+      "title": "弥散有限因子中的 Alhasan–Fawwaz 锐常数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045429-7E31-SharpAlhasanFawwazConstantInDiffuseFiniteFactors",
+  "review_scope": {
+    "boundary_cases": "Positive scalar densities, arbitrary positive density scaling and singular nonzero test operators are included. The zero test operator is excluded by the source definition. The greatest possible value may be approached without a maximizing test operator.",
+    "correspondence": {
+      "conclusion": "For every eligible factor, trace and density, the specified real number is the least upper bound of the real quotient set. This requires both a universal upper bound and sharpness, with approximation of the supremum allowed.",
+      "correspondence": "The algebra is specified by its bicommutant, scalar center and absence of minimal nonzero projections. The trace preserves directed positive suprema. Positive factorizations, a two-sided inverse and the positive-square-root equation express the density and test conditions. The real trace parts agree with the real numerator and denominator.",
+      "definitions": "The eligible concrete algebra is a diffuse finite factor. The density-weighted functional uses the trace of the density times the input. The operator modulus is the unique positive square root of the adjoint times the operator. In a factor the central condition number is the product of the operator norms of the density and its inverse.",
+      "hypotheses": "The trace is a faithful normal tracial state and the density is positive and invertible. The real part of the test operator is positive semidefinite, the imaginary part is self-adjoint, and the test operator is nonzero.",
+      "reviewer": "site-review-e9xxEyHi-O6v5fvdQs_7DjiPph-_WTujkE-2kWFiEEk",
+      "scope": "The frozen target is the separately posed diffuse finite factor question in item (5). The same item independently asks for fixed-matrix-dimension boundedness, calls for a general determination of the constant and repeats the questions for a positive semidefinite imaginary part.",
+      "source_statement": "Page 59, Section 11.2, item (5), asks whether the Alhasan–Fawwaz constant equals the proposed upper bound in type II one factors. The frozen statement expands that exact question using the definitions on pages 2, 8, 13 and 32."
+    },
+    "dependencies": "The correspondence uses the bicommutant characterization, positive functional calculus, the directed-supremum characterization of normality, traciality and the central condition number in factors. The Lean target imports Mathlib. The paper supplies the general upper bound and the Trureturing matrix result concerns the adjacent boundedness question.",
+    "domains": "The outer binders range over complete complex Hilbert space representations, eligible operator subalgebras, faithful normal tracial states and internal positive invertible densities. The test variables lie in that same algebra and the least upper bound is real.",
+    "nonvacuity": "The trace is normalized on the unit. The unit with zero imaginary part is an admissible test with quotient one. For any other admissible test, its modulus is nonzero and the weighted trace of that modulus is strictly positive by conjugation with the invertible density square root and faithfulness.",
+    "preparer": "site-publication-1768197c33df30713456f4cd4616f8ee6f8f34b9",
+    "reviewer": "site-review-e9xxEyHi-O6v5fvdQs_7DjiPph-_WTujkE-2kWFiEEk",
+    "source_sha256": "09d3b75c1af8b45bfa26cef78531680f6f75b9f9af3a09ecf2839d050072d564",
+    "target_digest": "d5c66480836fdeafc7780e630c5206e0374d64de44deb76d459742a7450e60c6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sami Abdullah Abed",
+      "Irina Nikolaeva",
+      "Andrej Novikov"
+    ],
+    "locator": "Page fifty-nine, Section Eleven, subsection Two, item Five, question about equality in diffuse finite factors.",
+    "path": "README.md",
+    "prior_credit": "H. Alhasan and K. Fawwaz established the original tracial characterization in their 2021 article. Abed, Nikolaeva and Novikov defined the quantitative constant, proved the upper bound and posed the equality question. 原迹刻画归功于 H. Alhasan 与 K. Fawwaz。定量常数的定义、上界和等号问题归于 Abed、Nikolaeva 与 Novikov。",
+    "revision": "1768197c33df30713456f4cd4616f8ee6f8f34b9",
+    "sha256": "09d3b75c1af8b45bfa26cef78531680f6f75b9f9af3a09ecf2839d050072d564"
+  },
+  "source_digest": "09d3b75c1af8b45bfa26cef78531680f6f75b9f9af3a09ecf2839d050072d564",
+  "sources": {
+    "README.md": {
+      "sha256": "09d3b75c1af8b45bfa26cef78531680f6f75b9f9af3a09ecf2839d050072d564"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H],\n    let Op := H →L[ℂ] H\n    ∀ M : StarSubalgebra ℂ Op,\n      let commutesWithM : Op → Prop :=\n        fun x => ∀ y : Op, y ∈ M → x * y = y * x\n      let isPositive : M → Prop := fun x => ∃ y : M, star y * y = x\n      let leOperator : M → M → Prop := fun x y => isPositive (y - x)\n      let isProjection : M → Prop := fun p => star p = p ∧ p * p = p\n      let isLubOperator : Set M → M → Prop := fun S s =>\n        (∀ x ∈ S, leOperator x s) ∧\n          ∀ t : M, (∀ x ∈ S, leOperator x t) → leOperator s t\n      (∀ x : Op, x ∈ M ↔ ∀ y : Op, commutesWithM y → x * y = y * x) →\n      (∀ z : M, commutesWithM (z : Op) → ∃ c : ℂ, (z : Op) = c • (1 : Op)) →\n      (∀ p : M, isProjection p → p ≠ 0 →\n        ∃ q : M, isProjection q ∧ q ≠ 0 ∧ q ≠ p ∧ q * p = q) →\n      ∀ τ : M →ₗ[ℂ] ℂ,\n        τ 1 = 1 →\n        (∀ x y : M, τ (x * y) = τ (y * x)) →\n        (∀ x : M, isPositive x → (τ x).im = 0 ∧ 0 ≤ (τ x).re) →\n        (∀ x : M, isPositive x → τ x = 0 → x = 0) →\n        (∀ (S : Set M) (s : M), S.Nonempty →\n          (∀ x ∈ S, isPositive x) →\n          (∀ x ∈ S, ∀ y ∈ S, ∃ z ∈ S, leOperator x z ∧ leOperator y z) →\n          isLubOperator S s → IsLUB ((fun x : M => (τ x).re) '' S) (τ s).re) →\n        ∀ ρ inverse : M,\n          isPositive ρ → ρ * inverse = 1 → inverse * ρ = 1 →\n          let kappa : ℝ := ‖(ρ : Op)‖ * ‖(inverse : Op)‖\n          let G : ℝ := (1 + kappa) / (2 * Real.sqrt kappa)\n          let phi : M → ℝ := fun x => (τ (ρ * x)).re\n          let values : Set ℝ :=\n            { r | ∃ A B : M,\n              let X : M := A + Complex.I • B\n              isPositive A ∧ star B = B ∧ X ≠ 0 ∧\n                ∃ P : M, isPositive P ∧ P * P = star X * X ∧ r = phi A / phi P }\n          IsLUB values G\n",
+    "state": "preparing",
+    "target_digest": "d5c66480836fdeafc7780e630c5206e0374d64de44deb76d459742a7450e60c6"
+  },
+  "target_id": "proposition"
+}
